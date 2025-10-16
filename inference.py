@@ -1,5 +1,5 @@
 """
-Reusable inference utilities for Qwen2-VL in this repo.
+Reusable inference utilities for Albatross_VLM in this repo.
 
 This factors the core logic from run.py into two functions so we can
 share it with a web UI (Streamlit/Gradio/etc.).
@@ -31,7 +31,7 @@ def resolve_dtype(device: str, dtype: str = "auto"):
     return torch.float32 if device == "mps" else torch.float32
 
 
-def load_qwen(
+def load_model(
     model_path: Optional[str] = None,
     device: Optional[str] = None,
     dtype: str = "auto",
@@ -39,7 +39,7 @@ def load_qwen(
     mps_high_watermark: float = 0.0,
 ) -> Tuple[AutoProcessor, Qwen2VLForConditionalGeneration, str]:
     """
-    Load the local Qwen2-VL model and processor.
+    Load the local Albatross_VLM (Qwen2-VL-2B) model and processor.
 
     Returns (processor, model, device).
     """

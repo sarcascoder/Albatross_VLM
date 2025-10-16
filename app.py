@@ -4,11 +4,11 @@ from pathlib import Path
 import streamlit as st
 from PIL import Image
 
-from inference import load_qwen, answer
+from inference import load_model, answer
 
 
 # ---- Page setup ----
-st.set_page_config(page_title="Qwen2-VL • Ask about an image", page_icon="🖼️", layout="centered")
+st.set_page_config(page_title="Albatross_VLM • Ask about an image", page_icon="🖼️", layout="centered")
 
 CUSTOM_CSS = """
 <style>
@@ -44,11 +44,11 @@ st.markdown('<div class="hero"><h1>What are you working on?</h1></div>', unsafe_
 
 @st.cache_resource(show_spinner=False)
 def _load_model():
-    # Model files live in this folder; inference.load_qwen defaults to parent path
-    return load_qwen()
+    # Model files live in this folder; inference.load_model defaults to parent path
+    return load_model()
 
 
-with st.spinner("Loading Qwen2-VL model… (first time can take a bit)"):
+with st.spinner("Loading Albatross_VLM model… (first time can take a bit)"):
     processor, model, device = _load_model()
 
 

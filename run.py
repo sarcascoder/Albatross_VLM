@@ -17,7 +17,7 @@ default_model_path = str(Path(__file__).parent)
 model_path = os.environ.get("MODEL_PATH", default_model_path)
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="Qwen2-VL local run: ask about an image.")
+    parser = argparse.ArgumentParser(description="Albatross_VLM local run: ask about an image.")
     parser.add_argument("--image", "-i", type=str, default="Plinth-Casting-at-100Pillars-Project.jpg", help="Path to an image file")
     parser.add_argument("--question", "-q", type=str, default=os.environ.get("QUESTION", "Describe this image."), help="Question/prompt about the image")
     parser.add_argument("--mode", "-m", choices=["greedy", "sample"], default=os.environ.get("GEN_MODE", "sample"), help="Decoding mode")

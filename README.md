@@ -8,7 +8,7 @@ tags:
 library_name: transformers
 ---
 
-# Qwen2-VL-2B
+# Albatross_VLM (based on Qwen2-VL-2B)
 
 ## Introduction
 
@@ -43,7 +43,9 @@ We're excited to unveil **Qwen2-VL**, the latest iteration of our Qwen-VL model,
 
 We have three models with 2, 7 and 72 billion parameters. 
 
-This repo contains the **pretrained** 2B Qwen2-VL model.
+This repo runs a local copy of a 2B vision-language model under the project name **Albatross_VLM**.
+
+Note: the underlying open-source model and processor are from the Qwen2-VL-2B release. Class and configuration names required by the Transformers library (e.g., `Qwen2VLForConditionalGeneration`) remain unchanged to ensure compatibility. Only user-facing names in this repo refer to the project as “Albatross_VLM”.
 
 
 For more information, visit our [Blog](https://qwenlm.github.io/blog/qwen2-vl/) and [GitHub](https://github.com/QwenLM/Qwen2-VL).
@@ -67,6 +69,11 @@ This repository does not include model weights or certain Hugging Face artifacts
 
 Required files (typical HF layout):
 - `config.json`
+```
+
+## Attribution
+
+This project, Albatross_VLM, uses the open-source Qwen2-VL-2B model and associated processor/tokenizer artifacts for inference. All model class and configuration identifiers (e.g., `Qwen2VLForConditionalGeneration`) are retained to ensure compatibility with the Hugging Face Transformers library. Please refer to the upstream Qwen2-VL license and documentation for model terms.
 - `generation_config.json`
 - `preprocessor_config.json`
 - `tokenizer_config.json`

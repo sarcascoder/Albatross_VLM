@@ -12,11 +12,11 @@ except Exception:  # fallback types if not available
     class LogitsProcessorList(list):
         pass
 
-# ✅ Path to your local model
-model_path = "/Users/hashteelab/vscode_work/official_work/vlm/qwen2B/Qwen2VL"
+# ✅ Path to your local model (default to current folder). Override with --model-path or MODEL_PATH env.
+model_path = os.environ.get("MODEL_PATH", str(Path(__file__).resolve().parents[1]))
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="Qwen2-VL local run: ask about an image.")
+    parser = argparse.ArgumentParser(description="Albatross_VLM local run: ask about an image.")
     parser.add_argument("--image", "-i", type=str, default="Plinth-Casting-at-100Pillars-Project.jpg", help="Path to an image file")
     parser.add_argument("--question", "-q", type=str, default=os.environ.get("QUESTION", "Describe this image."), help="Question/prompt about the image")
     parser.add_argument("--mode", "-m", choices=["greedy", "sample"], default=os.environ.get("GEN_MODE", "sample"), help="Decoding mode")
