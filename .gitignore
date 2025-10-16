@@ -1,0 +1,72 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.so
+*.log
+
+# Virtual environments
+.env
+.env.*
+.venv/
+venv/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editors/IDE
+.vscode/
+.idea/
+*.iml
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+*.dist-info/
+
+# Caches
+.cache/
+.huggingface/
+transformers_cache/
+/.pytest_cache/
+
+# Data/output (opt-in if needed)
+/data/
+/datasets/
+/outputs/
+/runs/
+/checkpoints/
+
+# Hugging Face / model weights and large artifacts
+# Do NOT commit local copies of model weights
+*.safetensors
+*.safetensors.index.json
+model.safetensors.index.json
+pytorch_model*.bin
+*.bin
+*.ckpt
+*.onnx
+*.h5
+*.tflite
+
+# Tokenizers (often large). Keep merges.txt/vocab.json but ignore combined JSON
+# Remove this ignore if you intentionally want to version tokenizer.json
+/tokenizer.json
+
+# Node (if any future UI tooling is added)
+node_modules/
+
+# OS / misc
+*.swp
+*.swo
+~$*
+Thumbs.db
