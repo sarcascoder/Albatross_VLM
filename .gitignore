@@ -62,6 +62,17 @@ pytorch_model*.bin
 # Remove this ignore if you intentionally want to version tokenizer.json
 /tokenizer.json
 
+# Hugging Face model metadata files at repo root (downloaded from HF)
+# Ignored to prevent uploading third-party model assets
+/config.json
+/generation_config.json
+/preprocessor_config.json
+/tokenizer_config.json
+/special_tokens_map.json
+/merges.txt
+/vocab.json
+/chat_template.json
+
 # Node (if any future UI tooling is added)
 node_modules/
 

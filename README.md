@@ -56,6 +56,72 @@ The code of Qwen2-VL has been in the latest Hugging Face `transformers` and we a
 KeyError: 'qwen2_vl'
 ```
 
+## Getting started
+
+This repository does not include model weights or certain Hugging Face artifacts in Git to keep the repo lean and avoid distributing third‑party binaries. Please download them locally before running.
+
+### 1) Create a model folder and download from Hugging Face
+
+- Model card: Qwen2-VL-2B (Hugging Face)
+- Place the following files in the project root (same folder as `app.py`) or set an environment variable `MODEL_PATH` to the directory where these files live:
+
+Required files (typical HF layout):
+- `config.json`
+- `generation_config.json`
+- `preprocessor_config.json`
+- `tokenizer_config.json`
+- `merges.txt`
+- `vocab.json`
+- `chat_template.json` (if provided by the model)
+- One of the weight formats, e.g.:
+  - `model-00001-of-00002.safetensors`, `model-00002-of-00002.safetensors`, and `model.safetensors.index.json`
+  - or `pytorch_model*.bin`
+
+Note: `tokenizer.json` is ignored by default in this repo to reduce size; `vocab.json` + `merges.txt` are sufficient for most BPE tokenizers. If your setup requires `tokenizer.json`, place it alongside the above files locally.
+
+### 2) Install Python dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3) Run the Streamlit app
+
+If your model files are in the project folder (default):
+
+```bash
+streamlit run app.py
+```
+
+If your model files are elsewhere, set `MODEL_PATH`:
+
+```bash
+export MODEL_PATH=/absolute/path/to/Qwen2-VL-model
+streamlit run app.py
+```
+
+### 4) CLI usage
+
+```bash
+python run.py --image path/to/image.jpg --question "Describe this image"  \
+  --mode greedy --max-new-tokens 128 --max-pixels 2000000 --max-vision-tokens 4096
+```
+
+## Minimum system requirements
+
+Because this is a 2B parameter vision-language model and image processing can be memory-intensive, expect the following minimums:
+
+- CPU: Modern 4+ core CPU; Apple Silicon M1/M2/M3 recommended. The code auto-uses Apple MPS when available.
+- RAM: 8 GB minimum; 16 GB recommended for larger images and smoother generation.
+- Disk: ~3–6 GB free for model weights (depending on format) plus cache.
+- Python: 3.10+ (tested with 3.11)
+- macOS: 13+ recommended for stable MPS; Linux works on CPU as well.
+
+Tips if you run into memory issues (especially on MPS):
+- Reduce image size with the UI controls or use smaller `--max-pixels` / `--max-vision-tokens`.
+- Prefer `--mode greedy` for shorter generations.
+- As a last resort, switch to CPU: `--device cpu` (slower but robust).
+
 
 ## Citation
 
